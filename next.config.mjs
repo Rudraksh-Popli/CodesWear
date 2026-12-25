@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  agentRules: false,
-  experimental: {
-    agentUpgrade: false,
-  },
-  reactStrictMode: true,
+    /* config options here */
+    agentRules: false,
+    experimental: {
+        agentUpgrade: false,
+    },
+    reactStrictMode: true,
 };
 
 export default nextConfig;
