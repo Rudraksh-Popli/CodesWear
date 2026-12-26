@@ -1,8 +1,6 @@
 import Head from "next/head";
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -24,7 +22,6 @@ export default function Home() {
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
-            <Navbar />
             <div>
                 <img src="/home.jpg" alt="banner" />
             </div>
@@ -109,7 +106,6 @@ export default function Home() {
                     </div>
                 </div>
             </section>
-            <Footer />
         </div>
     );
 }
