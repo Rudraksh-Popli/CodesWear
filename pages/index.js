@@ -22,11 +22,11 @@ export default function Home() {
                 <link rel="icon" href="/favicon.ico" />
             </Head>
 
-            <div>
-                <img src="/home.jpg" alt="banner" />
+            <div className="flex justify-center w-full">
+                <Image loading="eager" src="/home.jpg" alt="banner" width={1920} height={900} />
             </div>
             <section className="text-gray-600 body-font">
-                <div className="container px-5 py-24 mx-auto">
+                <div className="container px-5 py-20 mx-auto">
                     <div className="flex flex-wrap w-full mb-20 flex-col items-center text-center">
                         <h1 className="sm:text-3xl text-2xl font-medium title-font mb-2 text-gray-900">Wear the Code with CodesWear</h1>
                         <p className="lg:w-1/2 w-full leading-relaxed text-gray-500">Wear whatever you want. What do you want? You want code? So why not wear the code???</p>
