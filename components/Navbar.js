@@ -81,7 +81,7 @@ const Navbar = () => {
                         </div>
                     </li>
                 </ol>
-                <button className="flex mx-auto mt-16 text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded text-lg">
+                <button className="cursor-pointer flex mx-auto mt-16 text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded text-lg">
                     < BsFillBagCheckFill className="text-xl mt-0.5 mr-2" />
                     Checkout
                 </button>
