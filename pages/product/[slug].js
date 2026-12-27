@@ -92,7 +92,7 @@ const Slug = ({ addToCart }) => {
                                 <button onClick={() => { addToCart(slug, 1, 499, "Wear The Code", "XL", "T-Shirt") }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
                             </div>
                             <div className="pin mt-3 flex space-x-2">
-                                <input onChange={onChangePIN} className="px-2 border-2 rounded-sm border-slate-400" type="text" placeholder="Enter your pincode" />
+                                <input onChange={onChangePIN} className="px-2 border-2 rounded-sm border-slate-400" type="text" placeholder="Enter your PIN code" />
                                 <button onClick={checkServiceability} className="text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded">Check</button>
                             </div>
                             {(!serviceability && serviceability != null) && <div className="text-red-700 mt-3">
