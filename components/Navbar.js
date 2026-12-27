@@ -38,7 +38,7 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
                 <h2 className="font-bold text-xl text-center">Shopping Cart</h2>
                 <span onClick={toggleCart} className="absolute top-4 right-5 cursor-pointer text-xl md:text-2xl">
                     <AiOutlineCloseCircle />
-                </span> 
+                </span>
                 <ol className="list-decimal font-semibold">
                     {Object.keys(cart).length == 0 &&
                         <div className="my-4 font-normal text-center">
@@ -59,10 +59,12 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
                     })}
                 </ol>
                 <div className="flex justify-between">
-                    <button className="h-12 cursor-pointer flex mr-2 text-white bg-slate-900 border-0 py-2 px-4 focus:outline-none hover:bg-slate-950 rounded text-lg">
-                        < BsFillBagCheckFill className="text-xl mt-0.5 mr-2" />
-                        Checkout
-                    </button>
+                    <Link href={"/checkout"}>
+                        <button className="h-12 cursor-pointer flex mr-2 text-white bg-slate-900 border-0 py-2 px-4 focus:outline-none hover:bg-slate-950 rounded text-lg">
+                            < BsFillBagCheckFill className="text-xl mt-0.5 mr-2" />
+                            Checkout
+                        </button>
+                    </Link>
                     <button onClick={clearCart} className="h-12 cursor-pointer flex text-white bg-slate-900 border-0 py-2 px-4 focus:outline-none hover:bg-slate-950 rounded text-lg">
                         < BsFillBagXFill className="text-xl mt-0.5 mr-2" />
                         Clear
