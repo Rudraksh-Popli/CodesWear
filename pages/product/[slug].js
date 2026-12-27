@@ -1,15 +1,31 @@
 import { useRouter } from "next/router";
+import { useState } from "react";
 import Image from "next/image";
 
 const Slug = () => {
     const router = useRouter();
     const { slug } = router.query;
+    const [pin, setPin] = useState();
+    const [serviceability, setServiceability] = useState();
+    const checkServiceability = async () => {
+        let pins = await fetch("http://localhost:3000/api/pincode");
+        let pinJson = await pins.json();
+        if (pinJson.includes(parseInt(pin))) {
+            setServiceability(true);
+        }
+        else {
+            setServiceability(false);
+        }
+    };
+    const onChangePIN = (e) => {
+        setPin(e.target.value);
+    }
     return (
         <>
             <section className="text-gray-600 body-font overflow-hidden">
                 <div className="container px-5 py-16 mx-auto">
                     <div className="lg:w-4/5 mx-auto flex flex-wrap">
-                        <Image alt="ecommerce" width={1080} height={1440} loading="eager" className="lg:w-1/3 w-full lg:h-auto object-cover object-top rounded" src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/Dooms-Women-Hoodie-32026_11_11-12-08-00.jpg" />
+                        <Image alt="ecommerce" width={1080} height={1440} loading="eager" className="shadow-2xl lg:w-1/3 w-full lg:h-auto object-cover object-top rounded" src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/Dooms-Women-Hoodie-32026_11_11-12-08-00.jpg" />
                         <div className="lg:w-1/2 w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
                             <h2 className="text-sm title-font text-gray-500 tracking-widest">CodesWear</h2>
                             <h1 className="text-gray-900 text-3xl title-font font-medium mb-1">Wear The Code</h1>
@@ -72,12 +88,23 @@ const Slug = () => {
                             </div>
                             <div className="flex">
                                 <span className="title-font font-medium text-2xl text-gray-900">₹499</span>
-                                <button className="flex ml-auto text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
+                                <button className="flex ml-4 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Buy Now</button>
+                                <button className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
                             </div>
+                            <div className="pin mt-3 flex space-x-2">
+                                <input onChange={onChangePIN} className="px-2 border-2 rounded-sm border-slate-400" type="text" placeholder="Enter your pincode" />
+                                <button onClick={checkServiceability} className="text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded">Check</button>
+                            </div>
+                            {(!serviceability && serviceability != null) && <div className="text-red-700 mt-3">
+                                Sorry! We do not deliver to this pincode yet.
+                            </div>}
+                            {(serviceability && serviceability != null) && <div className="text-green-700 mt-3">
+                                Yes! This pincode is serviceable.
+                            </div>}
                         </div>
                     </div>
                 </div>
-            </section>
+            </section >
         </>
     );
 }
