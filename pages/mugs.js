@@ -14,7 +14,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -25,7 +24,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -36,7 +34,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -47,7 +44,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -58,7 +54,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -69,7 +64,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -80,7 +74,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -91,7 +84,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -102,7 +94,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -113,7 +104,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -124,7 +114,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -135,7 +124,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -146,7 +134,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -157,7 +144,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -168,7 +154,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
@@ -179,7 +164,6 @@ const Mugs = () => {
                                     <h3 className="text-gray-500 text-xs tracking-widest title-font mb-1">MUG</h3>
                                     <h2 className="text-gray-900 title-font text-lg font-medium">Wear The Code</h2>
                                     <p className="mt-1">₹499</p>
-                                    <p className="mt-1">S M L XL XXL</p>
                                 </div>
                             </Link>
                         </div>
