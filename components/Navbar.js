@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import Image from "next/image"
-import Link from "next/link"
+import Image from "next/image";
+import Link from "next/link";
 import { AiOutlineShoppingCart, AiOutlineCloseCircle, AiOutlinePlusCircle, AiOutlineMinusCircle } from "react-icons/ai";
 import { BsFillBagCheckFill, BsFillBagXFill } from "react-icons/bs";
 
@@ -58,6 +58,7 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
                         </li>
                     })}
                 </ol>
+                <div className="total font-bold my-6">Subtotal: ₹{subTotal}</div>
                 <div className="flex justify-between">
                     <Link href={"/checkout"}>
                         <button className="h-12 cursor-pointer flex mr-2 text-white bg-slate-900 border-0 py-2 px-4 focus:outline-none hover:bg-slate-950 rounded text-lg">
