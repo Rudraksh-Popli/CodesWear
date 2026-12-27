@@ -17,7 +17,7 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
         }
     };
     return (
-        <div className="flex flex-col md:flex-row md:justify-start justify-center items-center my-1 shadow-xl">
+        <div className="flex flex-col md:flex-row md:justify-start justify-center items-center p-1 shadow-xl sticky top-0 bg-white">
             <div className="logo mr-3">
                 <Link href={'/'}>
                     <Image loading="eager" src="/logo.png" alt="logo" width={225} height={40} />
@@ -34,11 +34,11 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
             <div onClick={toggleCart} className="cursor-pointer cart absolute right-0 top-3 mx-5">
                 < AiOutlineShoppingCart className="text-xl md:text-3xl" />
             </div>
-            <div ref={ref} className="w-72 h-full sideCart absolute top-0 right-0 bg-slate-50 py-10 px-8 transform transition-transform translate-x-full">
+            <div ref={ref} className="w-72 h-screen sideCart absolute top-0 right-0 bg-slate-50 py-10 px-8 transform transition-transform translate-x-full">
                 <h2 className="font-bold text-xl text-center">Shopping Cart</h2>
                 <span onClick={toggleCart} className="absolute top-4 right-5 cursor-pointer text-xl md:text-2xl">
                     <AiOutlineCloseCircle />
-                </span>
+                </span> 
                 <ol className="list-decimal font-semibold">
                     {Object.keys(cart).length == 0 &&
                         <div className="my-4 font-normal text-center">
