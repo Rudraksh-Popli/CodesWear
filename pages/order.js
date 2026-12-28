@@ -11,29 +11,29 @@ const Order = ({ subTotal }) => {
                             <h1 className="text-slate-900 text-3xl title-font font-medium mb-4">Order ID: #89777</h1>
                             <p className="leading-relaxed mb-4">Your order has been placed successfully.</p>
                             <div className="flex">
-                                <div className="grow border-gray-300 py-2 text-lg px-1 text-center">Item Description</div>
-                                <div className="grow border-gray-300 py-2 text-lg px-1 text-center">Quantity</div>
-                                <div className="grow border-gray-300 py-2 text-lg px-1 text-center">Item Total</div>
+                                <div className="w-2/4 border-gray-300 py-2 text-lg px-1 text-left">Item Description</div>
+                                <div className="w-1/4 border-gray-300 py-2 text-lg px-1 text-center">Quantity</div>
+                                <div className="w-1/4 border-gray-300 py-2 text-lg px-1 text-right">Item Total</div>
                             </div>
                             <div className="flex border-t border-slate-200 py-2">
-                                <span className="text-slate-500">T-Shirt - Wear The Code (XL)</span>
-                                <span className="ml-auto text-slate-900">1</span>
-                                <span className="ml-auto text-slate-900">₹499</span>
+                                <span className="w-2/4 text-slate-500 text-left">T-Shirt - Wear The Code (XL)</span>
+                                <span className="w-1/4 text-slate-900 text-center">1</span>
+                                <span className="w-1/4 text-slate-900 text-right">₹499</span>
                             </div>
                             <div className="flex border-t border-slate-200 py-2">
-                                <span className="text-slate-500">Hoodie - Wear The Code (XL)</span>
-                                <span className="ml-auto text-slate-900">1</span>
-                                <span className="ml-auto text-slate-900">₹499</span>
+                                <span className="w-2/4 text-slate-500 text-left">Hoodie - Wear The Code (XL)</span>
+                                <span className="w-1/4 text-slate-900 text-center">1</span>
+                                <span className="w-1/4 text-slate-900 text-right">₹499</span>
                             </div>
                             <div className="flex border-t border-slate-200 py-2">
-                                <span className="text-slate-500">Mug - Wear The Code</span>
-                                <span className="ml-auto text-slate-900">1</span>
-                                <span className="ml-auto text-slate-900">₹499</span>
+                                <span className="w-2/4 text-slate-500 text-left">Mug - Wear The Code</span>
+                                <span className="w-1/4 text-slate-900 text-center">1</span>
+                                <span className="w-1/4 text-slate-900 text-right">₹499</span>
                             </div>
                             <div className="flex border-t border-slate-200 py-2">
-                                <span className="text-slate-500">Sticker - Wear The Code</span>
-                                <span className="ml-auto text-slate-900">1</span>
-                                <span className="ml-auto text-slate-900">₹499</span>
+                                <span className="w-2/4 text-slate-500 text-left">Sticker - Wear The Code</span>
+                                <span className="w-1/4 text-slate-900 text-center">1</span>
+                                <span className="w-1/4 text-slate-900 text-right">₹499</span>
                             </div>
                             <div className="flex flex-col mt-6">
                                 <span className="title-font font-medium text-2xl text-slate-900">Subtotal: ₹{subTotal}</span>
