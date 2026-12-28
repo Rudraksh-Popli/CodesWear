@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AiOutlineShoppingCart, AiOutlineCloseCircle, AiOutlinePlusCircle, AiOutlineMinusCircle } from "react-icons/ai";
 import { BsFillBagCheckFill, BsFillBagXFill } from "react-icons/bs";
+import { MdAccountCircle } from "react-icons/md";
 
 const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
     const ref = useRef();
@@ -31,8 +32,11 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
                     <Link href={'/stickers'}><li>Stickers</li></Link>
                 </ul>
             </div>
-            <div onClick={toggleCart} className="cursor-pointer cart absolute right-0 top-3 mx-5">
-                < AiOutlineShoppingCart className="text-xl md:text-3xl" />
+            <div className="absolute right-0 top-3 mx-5 flex">
+                <Link href={"/login"}>
+                    <MdAccountCircle className="text-xl md:text-3xl mx-2" />
+                </Link>
+                <AiOutlineShoppingCart onClick={toggleCart} className="cursor-pointer text-xl md:text-3xl" />
             </div>
             <div ref={ref} className={`w-72 h-screen sideCart absolute top-0 right-0 bg-slate-50 py-10 px-8 transform transition-transform ${Object.keys(cart).length !== 0 ? 'translate-x-0' : 'translate-x-full'}`}>
                 <h2 className="font-bold text-xl text-center">Shopping Cart</h2>
@@ -74,6 +78,6 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
             </div>
         </div>
     );
-}
+};
 
 export default Navbar;
