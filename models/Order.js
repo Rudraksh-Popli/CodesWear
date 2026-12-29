@@ -13,4 +13,5 @@ const OrderSchema = new mongoose.Schema({
     status: { type: String, required: true, default: "Pending" },
 }, { timestamps: true });
 
+mongoose.models = {};
 export default mongoose.model("Order", OrderSchema);

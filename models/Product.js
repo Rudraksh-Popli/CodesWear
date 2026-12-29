@@ -11,4 +11,5 @@ const ProductSchema = new mongoose.Schema({
     availableQuantity: { type: Number, required: true },
 }, { timestamps: true });
 
+mongoose.models = {};
 export default mongoose.model("Product", ProductSchema);
