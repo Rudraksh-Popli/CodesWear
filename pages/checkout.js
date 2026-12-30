@@ -66,7 +66,7 @@ const Checkout = ({ cart, addToCart, removeFromCart, subTotal }) => {
                     {Object.keys(cart).map((k) => {
                         return <li key={k}>
                             <div className="item flex my-5">
-                                <div className="font-semibold">{cart[k].variant} - {cart[k].name}</div>
+                                <div className="font-semibold">{`${cart[k].name} (${cart[k].size.toUpperCase()}/${cart[k].variant.toUpperCase()})`}</div>
                                 <div className="w-1/3 font-semibold flex items-center justify-center text-lg">
                                     <AiOutlineMinusCircle onClick={() => { removeFromCart(k, 1, cart[k].price, cart[k].name, cart[k].size, cart[k].variant) }} className="text-xl mx-2 cursor-pointer" />
                                     {cart[k].qty}
