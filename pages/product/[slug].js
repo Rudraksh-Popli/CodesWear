@@ -1,8 +1,10 @@
 import { useRouter } from "next/router";
 import { useState } from "react";
 import Image from "next/image";
+import Product from "@/models/Product";
+import mongoose from "mongoose";
 
-const Slug = ({ addToCart }) => {
+const Slug = ({ addToCart, product, variants }) => {
     const router = useRouter();
     const { slug } = router.query;
     const [pin, setPin] = useState();
@@ -20,15 +22,21 @@ const Slug = ({ addToCart }) => {
     const onChangePIN = (e) => {
         setPin(e.target.value);
     }
+    const [color, setColor] = useState(product.color);
+    const [size, setSize] = useState(product.size);
+    const refreshVariant = (newColor, newSize) => {
+        let url = `http://localhost:3000/product/${variants[newColor][newSize].slug}`;
+        window.location = url;
+    }
     return (
         <>
             <section className="text-gray-600 body-font overflow-hidden">
                 <div className="container px-5 py-16 mx-auto">
                     <div className="lg:w-4/5 mx-auto flex flex-wrap">
-                        <Image alt="ecommerce" width={1080} height={1440} loading="eager" className="shadow-2xl lg:w-1/3 w-full lg:h-auto object-cover object-top rounded" src="https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/Dooms-Women-Hoodie-32026_11_11-12-08-00.jpg" />
+                        <Image alt="ecommerce" width={1080} height={1440} loading="eager" className="shadow-2xl lg:w-1/3 w-full lg:h-auto object-cover object-top rounded" src={product.image} />
                         <div className="lg:w-1/2 w-full lg:pl-10 lg:py-6 mt-6 lg:mt-0">
                             <h2 className="text-sm title-font text-gray-500 tracking-widest">CodesWear</h2>
-                            <h1 className="text-gray-900 text-3xl title-font font-medium mb-1">Wear The Code</h1>
+                            <h1 className="text-gray-900 text-3xl title-font font-medium mb-1">{`${product.title} (${product.size.toUpperCase()}/${product.color.toUpperCase()})`}</h1>
                             <div className="flex mb-4">
                                 <span className="flex items-center">
                                     <svg fill="currentColor" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-4 h-4 text-slate-500" viewBox="0 0 24 24">
@@ -66,23 +74,38 @@ const Slug = ({ addToCart }) => {
                                     </a>
                                 </span>
                             </div>
-                            <p className="leading-relaxed">Fam locavore kickstarter distillery. Mixtape chillwave tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam indxgo juiceramps cornhole raw denim forage brooklyn. Everyday carry +1 seitan poutine tumeric. Gastropub blue bottle austin listicle pour-over, neutra jean shorts keytar banjo tattooed umami cardigan.</p>
+                            <p className="leading-relaxed">{product.description}</p>
                             <div className="flex mt-6 items-center pb-5 border-b-2 border-gray-100 mb-5">
                                 <div className="flex">
                                     <span className="mr-3">Color</span>
-                                    <button className="border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none"></button>
-                                    <button className="border-2 border-gray-300 ml-1 bg-gray-700 rounded-full w-6 h-6 focus:outline-none"></button>
-                                    <button className="border-2 border-gray-300 ml-1 bg-indigo-500 rounded-full w-6 h-6 focus:outline-none"></button>
+                                    {Object.keys(variants).includes("black") && Object.keys(variants["black"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("black", size) }} className={`border-2 bg-black rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "black" ? "border-black" : "border-gray-300"}`}></button>}
+                                    {Object.keys(variants).includes("red") && Object.keys(variants["red"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("red", size) }} className={`border-2 ml-1 bg-red-700 rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "red" ? "border-black" : "border-gray-300"}`}></button>}
+                                    {Object.keys(variants).includes("blue") && Object.keys(variants["blue"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("blue", size) }} className={`border-2 ml-1 bg-blue-700 rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "blue" ? "border-black" : "border-gray-300"}`}></button>}
+                                    {Object.keys(variants).includes("green") && Object.keys(variants["green"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("green", size) }} className={`border-2 ml-1 bg-green-700 rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "green" ? "border-black" : "border-gray-300"}`}></button>}
+                                    {Object.keys(variants).includes("yellow") && Object.keys(variants["yellow"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("yellow", size) }} className={`border-2 ml-1 bg-yellow-700 rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "yellow" ? "border-black" : "border-gray-300"}`}></button>}
+                                    {Object.keys(variants).includes("purple") && Object.keys(variants["purple"]).includes(size) &&
+                                        <button onClick={() => { refreshVariant("purple", size) }} className={`border-2 ml-1 bg-purple-700 rounded-full w-6 h-6 focus:outline-none 
+                                        ${color === "purple" ? "border-black" : "border-gray-300"}`}></button>}
                                 </div>
                                 <div className="flex ml-6 items-center">
                                     <span className="mr-3">Size</span>
                                     <div className="relative">
-                                        <select className="rounded border appearance-none border-gray-300 py-2 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-slate-500 text-base pl-3 pr-10">
-                                            <option>S</option>
-                                            <option>M</option>
-                                            <option>L</option>
-                                            <option>XL</option>
-                                            <option>XXL</option>
+                                        <select value={size} onChange={(e) => { refreshVariant(color, e.target.value) }} className="rounded border appearance-none border-gray-300 py-2 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-slate-500 text-base pl-3 pr-10">
+                                            {Object.keys(variants[color]).includes("s") && <option value={"s"}>S</option>}
+                                            {Object.keys(variants[color]).includes("m") && <option value={"m"}>M</option>}
+                                            {Object.keys(variants[color]).includes("l") && <option value={"l"}>L</option>}
+                                            {Object.keys(variants[color]).includes("xl") && <option value={"xl"}>XL</option>}
+                                            {Object.keys(variants[color]).includes("xxl") && <option value={"xxl"}>XXL</option>}
                                         </select>
                                         <span className="absolute right-0 top-0 h-full w-10 text-center text-gray-600 pointer-events-none flex items-center justify-center">
                                             <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-4 h-4" viewBox="0 0 24 24">
@@ -93,9 +116,9 @@ const Slug = ({ addToCart }) => {
                                 </div>
                             </div>
                             <div className="flex">
-                                <span className="title-font font-medium text-2xl text-gray-900">₹499</span>
+                                <span className="title-font font-medium text-2xl text-gray-900">₹{product.price}</span>
                                 <button className="flex ml-4 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Buy Now</button>
-                                <button onClick={() => { addToCart(slug, 1, 499, "Eat Sleep Code Repeat Hoodie", "XL", "Black") }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
+                                <button onClick={() => { addToCart(slug, 1, product.price, product.title, product.size, product.color) }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
                             </div>
                             <div className="pin mt-3 flex space-x-2">
                                 <input onChange={onChangePIN} className="px-2 border-2 rounded-sm border-slate-400" type="text" placeholder="Enter your PIN code" />
@@ -113,6 +136,28 @@ const Slug = ({ addToCart }) => {
             </section >
         </>
     );
+}
+
+export async function getServerSideProps(context) {
+    if (!mongoose.connections[0].readyState) {
+        await mongoose.connect(process.env.MONGO_URI);
+    }
+    let product = await Product.findOne({ slug: context.query.slug, availableQuantity: { $gt: 0 } });
+    let variants = await Product.find({ title: product.title, availableQuantity: { $gt: 0 } });
+    let colorSizeSlug = {};
+    for (let item of variants) {
+        if (Object.keys(colorSizeSlug).includes(item.color)) {
+            colorSizeSlug[item.color][item.size] = { slug: item.slug };
+        }
+        else {
+            colorSizeSlug[item.color] = {};
+            colorSizeSlug[item.color][item.size] = { slug: item.slug };
+        }
+    }
+
+    return {
+        props: { product: JSON.parse(JSON.stringify(product)), variants: JSON.parse(JSON.stringify(colorSizeSlug)) },
+    }
 }
 
 export default Slug;
