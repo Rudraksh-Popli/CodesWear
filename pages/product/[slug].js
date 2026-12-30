@@ -68,7 +68,13 @@ const Slug = ({ addToCart }) => {
                             </div>
                             <p className="leading-relaxed">Fam locavore kickstarter distillery. Mixtape chillwave tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam indxgo juiceramps cornhole raw denim forage brooklyn. Everyday carry +1 seitan poutine tumeric. Gastropub blue bottle austin listicle pour-over, neutra jean shorts keytar banjo tattooed umami cardigan.</p>
                             <div className="flex mt-6 items-center pb-5 border-b-2 border-gray-100 mb-5">
-                                <div className="flex items-center">
+                                <div className="flex">
+                                    <span className="mr-3">Color</span>
+                                    <button className="border-2 border-gray-300 rounded-full w-6 h-6 focus:outline-none"></button>
+                                    <button className="border-2 border-gray-300 ml-1 bg-gray-700 rounded-full w-6 h-6 focus:outline-none"></button>
+                                    <button className="border-2 border-gray-300 ml-1 bg-indigo-500 rounded-full w-6 h-6 focus:outline-none"></button>
+                                </div>
+                                <div className="flex ml-6 items-center">
                                     <span className="mr-3">Size</span>
                                     <div className="relative">
                                         <select className="rounded border appearance-none border-gray-300 py-2 focus:outline-none focus:ring-2 focus:ring-slate-200 focus:border-slate-500 text-base pl-3 pr-10">
@@ -89,7 +95,7 @@ const Slug = ({ addToCart }) => {
                             <div className="flex">
                                 <span className="title-font font-medium text-2xl text-gray-900">₹499</span>
                                 <button className="flex ml-4 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Buy Now</button>
-                                <button onClick={() => { addToCart(slug, 1, 499, "Wear The Code", "XL", "T-Shirt") }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
+                                <button onClick={() => { addToCart(slug, 1, 499, "Eat Sleep Code Repeat Hoodie", "XL", "Black") }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
                             </div>
                             <div className="pin mt-3 flex space-x-2">
                                 <input onChange={onChangePIN} className="px-2 border-2 rounded-sm border-slate-400" type="text" placeholder="Enter your PIN code" />
