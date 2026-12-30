@@ -12,6 +12,7 @@ const handler = async (req, res) => {
                     image: req.body[i].image,
                     category: req.body[i].category,
                     size: req.body[i].size,
+                    color: req.body[i].color,
                     price: req.body[i].price,
                     availableQuantity: req.body[i].availableQuantity
                 }
