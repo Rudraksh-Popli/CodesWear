@@ -16,7 +16,7 @@ export default function Home() {
     return (
         <div>
             <Head>
-                <title>CodesWear - Wear the code</title>
+                <title>CodesWear - Wear the &lt;code/&gt;</title>
                 <meta name="description" content="CodesWear - Wear the code" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <link rel="icon" href="/favicon.ico" />

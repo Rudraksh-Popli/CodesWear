@@ -26,10 +26,10 @@ const Navbar = ({ cart, addToCart, removeFromCart, clearCart, subTotal }) => {
             </div>
             <div className="nav">
                 <ul className="flex items-center space-x-6 font-bold md:text-md">
-                    <Link href={'/hoodies'}><li>Hoodies</li></Link>
-                    <Link href={'/tshirts'}><li>T-Shirts</li></Link>
-                    <Link href={'/mugs'}><li>Mugs</li></Link>
-                    <Link href={'/stickers'}><li>Stickers</li></Link>
+                    <Link href={'/hoodies'}><li className="text-slate-800 hover:text-slate-950">Hoodies</li></Link>
+                    <Link href={'/tshirts'}><li className="text-slate-800 hover:text-slate-950">T-Shirts</li></Link>
+                    <Link href={'/mugs'}><li className="text-slate-800 hover:text-slate-950">Mugs</li></Link>
+                    <Link href={'/stickers'}><li className="text-slate-800 hover:text-slate-950">Stickers</li></Link>
                 </ul>
             </div>
             <div className="absolute right-0 top-3 mx-5 flex">
