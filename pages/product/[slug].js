@@ -4,7 +4,7 @@ import Image from "next/image";
 import Product from "@/models/Product";
 import mongoose from "mongoose";
 
-const Slug = ({ addToCart, product, variants }) => {
+const Slug = ({ addToCart, buyNow, product, variants }) => {
     const router = useRouter();
     const { slug } = router.query;
     const [pin, setPin] = useState();
@@ -21,13 +21,13 @@ const Slug = ({ addToCart, product, variants }) => {
     };
     const onChangePIN = (e) => {
         setPin(e.target.value);
-    }
+    };
     const [color, setColor] = useState(product.color);
     const [size, setSize] = useState(product.size);
     const refreshVariant = (newColor, newSize) => {
         let url = `http://localhost:3000/product/${variants[newColor][newSize].slug}`;
         window.location = url;
-    }
+    };
     return (
         <>
             <section className="text-gray-600 body-font overflow-hidden">
@@ -117,7 +117,7 @@ const Slug = ({ addToCart, product, variants }) => {
                             </div>
                             <div className="flex">
                                 <span className="title-font font-medium text-2xl text-gray-900">₹{product.price}</span>
-                                <button className="flex ml-4 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Buy Now</button>
+                                <button onClick={() => { buyNow(slug, 1, product.price, product.title, product.size, product.color) }} className="flex ml-4 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Buy Now</button>
                                 <button onClick={() => { addToCart(slug, 1, product.price, product.title, product.size, product.color) }} className="flex ml-3 text-white bg-slate-900 border-0 py-2 px-2 md:px-6 focus:outline-none hover:bg-slate-950 rounded">Add To Cart</button>
                             </div>
                             <div className="pin mt-3 flex space-x-2">
@@ -136,7 +136,7 @@ const Slug = ({ addToCart, product, variants }) => {
             </section >
         </>
     );
-}
+};
 
 export async function getServerSideProps(context) {
     if (!mongoose.connections[0].readyState) {
