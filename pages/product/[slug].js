@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Product from "@/models/Product";
 import mongoose from "mongoose";
+import { ToastContainer, toast } from 'react-toastify';
 
 const Slug = ({ addToCart, buyNow, product, variants }) => {
     const router = useRouter();
@@ -14,9 +15,29 @@ const Slug = ({ addToCart, buyNow, product, variants }) => {
         let pinJson = await pins.json();
         if (pinJson.includes(parseInt(pin))) {
             setServiceability(true);
+            toast.success('Yes! This PIN code is serviceable.', {
+                position: "bottom-center",
+                autoClose: 1000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
         }
         else {
             setServiceability(false);
+            toast.error('Sorry! We do not deliver to this PIN code yet.', {
+                position: "bottom-center",
+                autoClose: 1000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
         }
     };
     const onChangePIN = (e) => {
@@ -31,6 +52,18 @@ const Slug = ({ addToCart, buyNow, product, variants }) => {
     return (
         <>
             <section className="text-gray-600 body-font overflow-hidden">
+                <ToastContainer
+                    position="bottom-center"
+                    autoClose={3000}
+                    hideProgressBar={false}
+                    newestOnTop={false}
+                    closeOnClick
+                    rtl={false}
+                    pauseOnFocusLoss
+                    draggable
+                    pauseOnHover
+                    theme="light"
+                />
                 <div className="container px-5 py-16 mx-auto">
                     <div className="lg:w-4/5 mx-auto flex flex-wrap">
                         <Image alt="ecommerce" width={1080} height={1440} loading="eager" className="shadow-2xl lg:w-1/3 w-full lg:h-auto object-cover object-top rounded" src={product.image} />
@@ -125,10 +158,10 @@ const Slug = ({ addToCart, buyNow, product, variants }) => {
                                 <button onClick={checkServiceability} className="text-white bg-slate-900 border-0 py-2 px-6 focus:outline-none hover:bg-slate-950 rounded">Check</button>
                             </div>
                             {(!serviceability && serviceability != null) && <div className="text-red-700 mt-3">
-                                Sorry! We do not deliver to this pincode yet.
+                                Sorry! We do not deliver to this PIN code yet.
                             </div>}
                             {(serviceability && serviceability != null) && <div className="text-green-700 mt-3">
-                                Yes! This pincode is serviceable.
+                                Yes! This PIN code is serviceable.
                             </div>}
                         </div>
                     </div>
